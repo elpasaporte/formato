@@ -66,7 +66,7 @@ https://raw.githubusercontent.com/elpasaporte/formato/<commit>/vectors/gopass-1.
 
 Check the SHA-256 of the download, and fail the build when it is different.
 
-passwords-droid keeps a copy at `core/passkey/src/test/resources/gopass-1.17.6.json`. This file has every member that its `GopassInteropTest` reads, with the same names, and the test passes with it.
+Both consumers keep a pinned copy of the full file with a `VECTORS_REF` file next to it that names the formato commit: passwords-droid in `core/passkey/src/test/resources/` (`just vectors <checkout|commit>` updates it), and puente in `tests/vectors/` (`pnpm vectors <checkout|commit>`).
 
 ## The rule: regenerate, never edit
 
