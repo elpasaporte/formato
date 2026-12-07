@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/elpasaporte/formato/vectors/schema.json",
+  "title": "gopass passkey test vectors",
+  "description": "What gopass's pkg/passkey makes for one passkey of each algorithm. Binary values are lower-case hex; JSON values are strings.",
+  "type": "object",
+  "required": ["ES256", "EdDSA", "RS256"],
+  "additionalProperties": false,
+  "properties": {
+    "ES256": { "$ref": "#/$defs/vector" },
+    "EdDSA": { "$ref": "#/$defs/vector" },
+    "RS256": { "$ref": "#/$defs/vector" }
+  },
+  "$defs": {
+    "hex": {
+      "type": "string",
+      "pattern": "^([0-9a-f]{2})+$"
+    },
+    "json": {
+      "type": "string",
+      "contentMediaType": "application/json"
+    },
+    "line": {
+      "description": "The JSON of a \"passkey:\" line, schema version 1.",
+      "type": "string",
+      "contentMediaType": "application/json",
+      "pattern": "^\\{\"v\":1,\"rpId\":"
+    },
+    "vector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assertAuthData",
+        "attestationObject",
+        "attestedAuthData",
+        "authenticationResponse",
+        "clientDataJSON",
+        "creationOptions",
+        "line",
+        "privateKey",
+        "publicKey",
+        "registrationEntry",
+        "registrationLine",
+        "registrationResponse",
+        "registrationSecret",
+        "requestOptions",
+        "secret",
+        "signature"
+      ],
+      "properties": {
+        "assertAuthData": {
+          "description": "Authenticator data of the assertion: RP ID hash, flags, counter.",
+          "$ref": "#/$defs/hex"
+        },
+        "attestationObject": {
+          "description": "The \"none\" attestation object of the fixed passkey.",
+          "$ref": "#/$defs/hex"
+        },
+        "attestedAuthData": {
+          "description": "Authenticator data with the attested credential data of the fixed passkey.",
+          "$ref": "#/$defs/hex"
+        },
+        "authenticationResponse": {
+          "description": "PublicKeyCredential JSON gopass answers requestOptions with, from https://example.com.",
+          "$ref": "#/$defs/json"
+        },
+        "clientDataJSON": {
+          "description": "Client data of the assertion, as gopass serializes it.",
+          "type": "string",
+          "contentMediaType": "application/json",
+          "pattern": "^\\{\"type\":\"webauthn\\.get\","
+        },
+        "creationOptions": {
+          "description": "PublicKeyCredentialCreationOptions JSON of the registration.",
+          "$ref": "#/$defs/json"
+        },
+        "line": {
+          "description": "The fixed passkey.",
+          "$ref": "#/$defs/line"
+        },
+        "privateKey": {
+          "description": "PKCS#8 private key of the fixed passkey.",
+          "$ref": "#/$defs/hex"
+        },
+        "publicKey": {
+          "description": "SubjectPublicKeyInfo of the fixed passkey.",
+          "$ref": "#/$defs/hex"
+        },
+        "registrationEntry": {
+          "description": "The secret the registration wrote the new passkey to.",
+          "type": "string",
+          "pattern": "^passkeys/[^/]+/[^/]+$"
+        },
+        "registrationLine": {
+          "description": "The passkey the registration made, with a random key.",
+          "$ref": "#/$defs/line"
+        },
+        "registrationResponse": {
+          "description": "PublicKeyCredential JSON gopass answers creationOptions with.",
+          "$ref": "#/$defs/json"
+        },
+        "registrationSecret": {
+          "description": "Plaintext of registrationEntry.",
+          "type": "string",
+          "pattern": "\npasskey: \\{"
+        },
+        "requestOptions": {
+          "description": "PublicKeyCredentialRequestOptions JSON of the authentication.",
+          "$ref": "#/$defs/json"
+        },
+        "secret": {
+          "description": "Plaintext of a new secret that holds the fixed passkey.",
+          "type": "string",
+          "pattern": "\npasskey: \\{"
+        },
+        "signature": {
+          "description": "Signature of assertAuthData and the SHA-256 of clientDataJSON.",
+          "$ref": "#/$defs/hex"
+        }
+      }
+    }
+  }
+}

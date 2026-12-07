@@ -1,0 +1,41 @@
+---
+version: "2"
+linters:
+  default: all
+  disable:
+    # Deprecated names: with `default: all` the old linter runs beside its
+    # replacement and reports everything twice.
+    - exhaustruct
+    - gomodguard
+    - wsl
+    # Keep the rest short. Each entry needs a one-line "why".
+    - depguard # needs a curated allowlist; turn it on when one exists
+    - gomodguard_v2 # same reason as depguard
+    - noinlineerr # inline error checks are idiomatic Go and keep err in the scope of the if
+    - tagliatelle # the JSON members are the vectors file's names, which consumers read
+    - varnamelen # short receiver and loop names are idiomatic Go
+    - wsl_v5 # whitespace rules produce more churn than signal
+  settings:
+    ireturn:
+      allow:
+        - error
+        - generic
+    revive:
+      rules:
+        - name: exported
+          arguments: ["checkPrivateReceivers", "disableStutteringCheck"]
+        - name: package-comments
+        - name: var-naming
+    wrapcheck:
+      ignore-sigs:
+        - .Errorf(
+        - errors.New(
+        - errors.Unwrap(
+        - errors.Join(
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
+formatters:
+  enable:
+    - gofumpt
+    - goimports
