@@ -1,5 +1,7 @@
 # formato
 
+![El Pasaporte logo: a passport with a key on its cover](https://raw.githubusercontent.com/elpasaporte/.github/main/brand/logo.svg)
+
 "Formato" is Spanish for "format". This repository holds the shared test vectors for the passkey format of [gopass](https://github.com/gopasspw/gopass), so that every elpasaporte client tests against the same bytes.
 
 gopass 1.17.6 stores a passkey as one `passkey: <json>` line in a secret below `passkeys/<rp-id>/<account>`, and acts as a WebAuthn authenticator with it. A client that reads or writes such a line must stay byte-compatible with gopass. The vectors here come from gopass's own `pkg/passkey`, so a client that matches them matches gopass.
