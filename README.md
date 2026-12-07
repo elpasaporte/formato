@@ -8,7 +8,7 @@ gopass 1.17.6 stores a passkey as one `passkey: <json>` line in a secret below `
 
 Consumers:
 
-- [passwords-droid](https://github.com/elpasaporte/passwords-droid), the Android client, reads the passkey line, makes the authenticator data and the attestation object, and signs assertions.
+- [pasaporte-android](https://github.com/elpasaporte/pasaporte-android), the Android client, reads the passkey line, makes the authenticator data and the attestation object, and signs assertions.
 - [puente](https://github.com/elpasaporte/puente), the browser extension, turns the `PublicKeyCredential` JSON that gopass returns into the objects a page receives.
 
 ## The file
@@ -68,7 +68,7 @@ https://raw.githubusercontent.com/elpasaporte/formato/<commit>/vectors/gopass-1.
 
 Check the SHA-256 of the download, and fail the build when it is different.
 
-Both consumers keep a pinned copy of the full file with a `VECTORS_REF` file next to it that names the formato commit: passwords-droid in `core/passkey/src/test/resources/` (`just vectors <checkout|commit>` updates it), and puente in `tests/vectors/` (`pnpm vectors <checkout|commit>`).
+Both consumers keep a pinned copy of the full file with a `VECTORS_REF` file next to it that names the formato commit: pasaporte-android in `core/passkey/src/test/resources/` (`just vectors <checkout|commit>` updates it), and puente in `tests/vectors/` (`pnpm vectors <checkout|commit>`).
 
 ## The rule: regenerate, never edit
 
