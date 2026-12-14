@@ -4,7 +4,7 @@
 
 "Formato" is Spanish for "format". This repository holds the shared test vectors for the passkey format of [gopass](https://github.com/gopasspw/gopass), so that every elpasaporte client tests against the same bytes.
 
-gopass 1.17.6 stores a passkey as one `passkey: <json>` line in a secret below `passkeys/<rp-id>/<account>`, and acts as a WebAuthn authenticator with it. A client that reads or writes such a line must stay byte-compatible with gopass. The vectors here come from gopass's own `pkg/passkey`, so a client that matches them matches gopass.
+gopass 1.17.8 stores a passkey as one `passkey: <json>` line in a secret below `passkeys/<rp-id>/<account>`, and acts as a WebAuthn authenticator with it. A client that reads or writes such a line must stay byte-compatible with gopass. The vectors here come from gopass's own `pkg/passkey`, so a client that matches them matches gopass.
 
 Consumers:
 
@@ -58,12 +58,12 @@ git submodule add https://github.com/elpasaporte/formato third_party/formato
 git -C third_party/formato checkout <commit>
 ```
 
-Then read `third_party/formato/vectors/gopass-1.17.6.json` in the tests.
+Then read `third_party/formato/vectors/gopass-1.17.8.json` in the tests.
 
 As a pinned raw URL, for a build that downloads its test data:
 
 ```text
-https://raw.githubusercontent.com/elpasaporte/formato/<commit>/vectors/gopass-1.17.6.json
+https://raw.githubusercontent.com/elpasaporte/formato/<commit>/vectors/gopass-1.17.8.json
 ```
 
 Check the SHA-256 of the download, and fail the build when it is different.
