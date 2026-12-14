@@ -3,7 +3,7 @@ module github.com/elpasaporte/formato
 go 1.27
 
 require (
-	github.com/gopasspw/gopass v1.17.6
+	github.com/gopasspw/gopass v1.17.8
 	github.com/santhosh-tekuri/jsonschema/v6 v6.0.3
 )
 
