@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Shared test vectors for gopass's passkey format. `cmd/generate` runs gopass's own `pkg/passkey` (the version in `go.mod`) and writes `vectors/gopass-<version>.json`; `vectors/schema.json` describes it. pasaporte-android and puente test against the file. The README explains every member.
+Shared test vectors for gopass's passkey format. `cmd/generate` runs gopass's own `pkg/passkey` (the version in `go.mod`) and writes `vectors/gopass-<version>.json`; `vectors/schema.json` describes it. pasaporte-android and puente test against the file. `docs/format.md` explains every member.
 
 ## Commands
 
