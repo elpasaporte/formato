@@ -1,6 +1,6 @@
 # The vectors file
 
-gopass 1.17.8 stores a passkey as one `passkey: <json>` line in a secret below `passkeys/<rp-id>/<account>`, and acts as a WebAuthn authenticator with it. A client that reads or writes such a line must stay byte-compatible with gopass. The vectors come from gopass's own `pkg/passkey`, so a client that matches them matches gopass.
+gopass 1.18.3 stores a passkey as one `passkey: <json>` line in a secret below `passkeys/<rp-id>/<account>`, and acts as a WebAuthn authenticator with it. A client that reads or writes such a line must stay byte-compatible with gopass. The vectors come from gopass's own `pkg/passkey`, so a client that matches them matches gopass.
 
 ## The members
 
