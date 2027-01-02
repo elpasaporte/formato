@@ -1,19 +1,38 @@
 # formato
 
-![El Pasaporte logo: a passport with a key on its cover](https://raw.githubusercontent.com/elpasaporte/.github/main/brand/logo.svg)
+<p align="center">
+  <img src=".github/assets/banner.webp" alt="formato: a panda measures a key against its template" width="880">
+</p>
 
-"Formato" is Spanish for "format". This repository holds the shared test vectors for the passkey format of [gopass](https://github.com/gopasspw/gopass), so that every elpasaporte client tests against the same bytes.
+<p align="center">
+  <a href="https://github.com/elpasaporte/formato/actions/workflows/ci.yaml"><img src="https://img.shields.io/github/actions/workflow/status/elpasaporte/formato/ci.yaml?branch=main&style=flat-square&label=ci" alt="ci"></a>
+  <a href="https://github.com/gopasspw/gopass/releases/tag/v1.18.3"><img src="https://img.shields.io/badge/gopass-1.18.3-0891b2?style=flat-square" alt="gopass"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6366f1?style=flat-square" alt="license"></a>
+  <a href="https://elpasaporte.github.io"><img src="https://img.shields.io/badge/part_of-El_Pasaporte-312e81?style=flat-square" alt="El Pasaporte"></a>
+</p>
 
-gopass 1.18.3 stores a passkey as one `passkey: <json>` line and acts as a WebAuthn authenticator with it. The vectors come from gopass's own `pkg/passkey`, so a client that matches them matches gopass.
+*Formato* is Spanish for "format". formato holds the shared test data for the passkeys of [gopass](https://github.com/gopasspw/gopass), so that every app that reads them can test against the same bytes.
 
-Consumers:
+- 🧬 **Made by gopass itself**: the vectors come from its own `pkg/passkey`, so an app that matches them matches gopass.
+- 🔐 **Every algorithm** that gopass supports: `ES256`, `EdDSA` and `RS256`.
+- 📐 **With a JSON Schema**, [`vectors/schema.json`](vectors/schema.json).
+- 🧪 **Throwaway keys only**: anybody can make them again, so never use them for anything else.
 
-- [pasaporte-android](https://github.com/elpasaporte/pasaporte-android), the Android client, reads the passkey line, makes the authenticator data and the attestation object, and signs assertions.
-- [puente](https://github.com/elpasaporte/puente), the browser extension, turns the `PublicKeyCredential` JSON that gopass returns into the objects a page receives.
+gopass 1.18.3 stores a passkey as one `passkey: <json>` line and acts as a WebAuthn authenticator with it. [docs/format.md](docs/format.md) explains every member of the file, what is fixed and what is random, and how the tests check it.
 
-`vectors/gopass-<version>.json` has one object for each of `ES256`, `EdDSA` and `RS256`, and [`vectors/schema.json`](vectors/schema.json) is its JSON Schema. [docs/format.md](docs/format.md) explains every member, what is fixed and what is random, and how the tests check the file.
+It is part of [El Pasaporte](https://github.com/elpasaporte), the tools around one gopass store.
 
-## Use the file
+## 👥 Who uses it
+
+| App | What it tests | How it updates its copy |
+| --- | --- | --- |
+| [pasaporte-android](https://github.com/elpasaporte/pasaporte-android) | The passkey line, the authenticator data, the attestation object and the signatures | `just vectors <checkout or commit>` |
+| [pasaporte-mac](https://github.com/elpasaporte/pasaporte-mac) | The same, for the core that the Mac and the iPhone share | `just vectors <checkout or commit>` |
+| [puente](https://github.com/elpasaporte/puente) | The objects that a web page receives | `pnpm vectors <checkout or commit>` |
+
+Each app keeps a pinned copy of the file, with a `VECTORS_REF` file beside it that names the formato commit.
+
+## 🚀 Use the file
 
 Pin the file to a commit, so that a new gopass release does not change your tests without a review.
 
@@ -34,9 +53,7 @@ https://raw.githubusercontent.com/elpasaporte/formato/<commit>/vectors/gopass-1.
 
 Check the SHA-256 of the download, and fail the build when it is different.
 
-Both consumers keep a pinned copy of the full file with a `VECTORS_REF` file next to it that names the formato commit: pasaporte-android in `core/passkey/src/test/resources/` (`just vectors <checkout|commit>` updates it), and puente in `tests/vectors/` (`pnpm vectors <checkout|commit>`).
-
-## Development
+## 🛠️ Development
 
 You need Go 1.27, [just](https://github.com/casey/just) and [golangci-lint](https://golangci-lint.run).
 
@@ -51,4 +68,4 @@ Never edit the vectors by hand: regenerate them on each gopass release, as [docs
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+[MIT](LICENSE). The illustration in the banner was made with an image model.
